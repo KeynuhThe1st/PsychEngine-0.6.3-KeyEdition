@@ -147,6 +147,7 @@ class BaseOptionsMenu extends MusicBeatSubstate
 		if (controls.BACK) {
 			close();
 			FlxG.sound.play(Paths.sound('cancelMenu'));
+			return;
 		}
 
 		if(nextAccept <= 0)
@@ -259,7 +260,9 @@ class BaseOptionsMenu extends MusicBeatSubstate
 			}
 		}
 
-		if(boyfriend != null && boyfriend.animation.curAnim.finished) {
+		// Modded preview characters may have no active animation.
+		if(boyfriend != null && boyfriend.animation != null
+			&& boyfriend.animation.curAnim != null && boyfriend.animation.curAnim.finished) {
 			boyfriend.dance();
 		}
 

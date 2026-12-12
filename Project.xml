@@ -42,6 +42,14 @@
 	<set name="BUILD_DIR" value="export/32bit" if="32bits" />
 
 	<classpath name="source" />
+	<!-- Organized folders remain root-package classpaths for Lua/HScript compatibility. -->
+	<classpath name="source/backend" />
+	<classpath name="source/states" />
+	<classpath name="source/substates" />
+	<classpath name="source/objects" />
+	<classpath name="source/scripting" />
+	<classpath name="source/shaders" />
+	<classpath name="source/audio" />
 	
 	<!-- PSYCH ENGINE CUSTOMIZATION -->
 	<define name="MODS_ALLOWED" if="desktop" />
@@ -50,7 +58,7 @@
 	<define name="VIDEOS_ALLOWED" if="web || windows" unless="32bits"/>
 	<define name="PSYCH_WATERMARKS"/> <!-- DELETE THIS TO REMOVE WATERMARKS/DEV NAMES ON TITLE SCREEN -->
 	<define name="TITLE_SCREEN_EASTER_EGG" if="officialBuild"/> <!-- DELETE THE if="officialBuild" for enabling this on an unofficial build -->
-	<define name="CRASH_HANDLER" if="desktop release" />
+	<define name="CRASH_HANDLER" if="desktop" />
 
 	<assets path="assets/preload" rename="assets" exclude="*.ogg" if="web"/>
 	<assets path="assets/preload" rename="assets" exclude="*.mp3"  unless="web"/>
@@ -58,6 +66,18 @@
 		<assets path="assets/secrets" rename="assets" exclude="*.ogg" if="web"/>
 		<assets path="assets/secrets" rename="assets" exclude="*.mp3"  unless="web"/>
 	</section>
+
+	<!-- Keep loose HScript assets outside preload available in packaged builds. -->
+	<assets path="assets/states" rename="assets/states" include="*.hx" type="text" embed="false" />
+	<assets path="assets/characters" rename="assets/characters" include="*.hx" type="text" embed="false" />
+	<assets path="assets/menus" rename="assets/menus" include="*.hx" type="text" embed="false" />
+	<assets path="assets/stages" rename="assets/stages" include="*.hx" type="text" embed="false" />
+	<assets path="assets/data" rename="assets/data" include="*.hx" type="text" embed="false" />
+	<assets path="assets/custom_events" rename="assets/custom_events" include="*.hx" type="text" embed="false" />
+	<assets path="assets/custom_notetypes" rename="assets/custom_notetypes" include="*.hx" type="text" embed="false" />
+	<assets path="assets/_custom_notetypes" rename="assets/_custom_notetypes" include="*.hx" type="text" embed="false" />
+	<assets path="assets/scripts" rename="assets/scripts" include="*.hx" type="text" embed="false" />
+	<assets path="assets/shaders" rename="assets/shaders" include="*.hx" type="text" embed="false" />
 
 	<!-- DONT ENABLE THIS -->
 	<define name="CHECK_FOR_UPDATES" if="desktop officialBuild"/>

@@ -37,6 +37,7 @@ class EditorPlayState extends MusicBeatState
 
 	var generatedMusic:Bool = false;
 	var vocals:FlxSound;
+	var opponentVocals:FlxSound;
 
 	var startOffset:Float = 0;
 	var startPos:Float = 0;
@@ -106,10 +107,16 @@ class EditorPlayState extends MusicBeatState
 		grpNoteSplashes.add(splash);
 		splash.alpha = 0.0;
 		
+		vocals = new FlxSound();
+		opponentVocals = new FlxSound();
 		if (PlayState.SONG.needsVoices)
-			vocals = new FlxSound().loadEmbedded(Paths.voices(PlayState.SONG.song));
-		else
-			vocals = new FlxSound();
+		{
+			var playerSound = Paths.playerVoices(PlayState.SONG.song);
+			if (playerSound != null) vocals.loadEmbedded(playerSound);
+			var opponentSound = Paths.voices(PlayState.SONG.song, 'Opponent');
+			if (opponentSound != null) opponentVocals.loadEmbedded(opponentSound);
+		}
+		FlxG.sound.list.add(opponentVocals);
 
 		generateSong(PlayState.SONG.song);
 		#if (LUA_ALLOWED && MODS_ALLOWED)
@@ -197,6 +204,7 @@ class EditorPlayState extends MusicBeatState
 		FlxG.sound.music.pause();
 		FlxG.sound.music.onComplete = endSong;
 		vocals.pause();
+		opponentVocals.pause();
 		vocals.volume = 0;
 
 		var songData = PlayState.SONG;
@@ -309,7 +317,9 @@ class EditorPlayState extends MusicBeatState
 		FlxG.sound.music.volume = 1;
 		vocals.volume = 1;
 		vocals.time = startPos;
+		opponentVocals.time = startPos;
 		vocals.play();
+		opponentVocals.play();
 	}
 
 	function sortByShit(Obj1:Note, Obj2:Note):Int
@@ -328,6 +338,7 @@ class EditorPlayState extends MusicBeatState
 		{
 			FlxG.sound.music.pause();
 			vocals.pause();
+			opponentVocals.pause();
 			LoadingState.loadAndSwitchState(new editors.ChartingState());
 		}
 
@@ -449,7 +460,7 @@ class EditorPlayState extends MusicBeatState
 
 				if (!daNote.mustPress && daNote.wasGoodHit && !daNote.hitByOpponent && !daNote.ignoreNote)
 				{
-					if (PlayState.SONG.needsVoices)
+					if (PlayState.SONG.needsVoices && opponentVocals.length <= 0)
 						vocals.volume = 1;
 
 					var time:Float = 0.15;
@@ -510,6 +521,7 @@ class EditorPlayState extends MusicBeatState
 	override public function onFocus():Void
 	{
 		vocals.play();
+		opponentVocals.play();
 
 		super.onFocus();
 	}
@@ -517,6 +529,7 @@ class EditorPlayState extends MusicBeatState
 	override public function onFocusLost():Void
 	{
 		vocals.pause();
+		opponentVocals.pause();
 
 		super.onFocusLost();
 	}
@@ -543,11 +556,14 @@ class EditorPlayState extends MusicBeatState
 	function resyncVocals():Void
 	{
 		vocals.pause();
+		opponentVocals.pause();
 
 		FlxG.sound.music.play();
 		Conductor.songPosition = FlxG.sound.music.time;
 		vocals.time = Conductor.songPosition;
+		opponentVocals.time = Conductor.songPosition;
 		vocals.play();
+		opponentVocals.play();
 	}
 	private function onKeyPress(event:KeyboardEvent):Void
 	{
@@ -1040,7 +1056,9 @@ class EditorPlayState extends MusicBeatState
 	override function destroy() {
 		FlxG.sound.music.stop();
 		vocals.stop();
+		opponentVocals.stop();
 		vocals.destroy();
+		opponentVocals.destroy();
 
 		if(!ClientPrefs.controllerMode)
 		{

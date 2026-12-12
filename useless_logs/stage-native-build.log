@@ -1,0 +1,14 @@
+
+Compiling group: haxe
+cl.exe -Iinclude -ID:/stuff/Games/FNF/Workspace/-owned- Psych Engine 0.6.3 KeyEdition/PsychEngine-0.6.3-KeyEdition/.haxelib/discord_rpc/git/linc/ -I D:/stuff/Program Files/HaxeToolkit/haxe/lib/hxCodec/2,6,1/lib/vlc/include/ -ID:/stuff/Games/FNF/Workspace/-owned- Psych Engine 0.6.3 KeyEdition/PsychEngine-0.6.3-KeyEdition/.haxelib/linc_luajit/git//linc/ -nologo /WX- /fp:precise -DHX_WINDOWS -GR -Od(optim-std) -Zi(optim-std) -FdD:\stuff\Games\FNF\Workspace\-owned- Psych Engine 0.6.3 KeyEdition\PsychEngine-0.6.3-KeyEdition\export\debug\windows\obj\obj/msvc1964-debug/vc.pdb(optim-std) -Zi(debug) -FdD:\stuff\Games\FNF\Workspace\-owned- Psych Engine 0.6.3 KeyEdition\PsychEngine-0.6.3-KeyEdition\export\debug\windows\obj\obj/msvc1964-debug/vc.pdb(debug) -Od(debug) -O2(release) -bigobj -Os(optim-size) -FS -Oy- -c -EHs -GS- -ID:/stuff/Games/FNF/Workspace/-owned- Psych Engine 0.6.3 KeyEdition/PsychEngine-0.6.3-KeyEdition/.haxelib/hxcpp/4,3,2/include -DHXCPP_DEBUG -DHXCPP_M64 -DHXCPP_VISIT_ALLOCS(haxe) -DHX_SMART_STRINGS(haxe) -DHXCPP_API_LEVEL=430(haxe) -D_CRT_SECURE_NO_DEPRECATE -D_ALLOW_MSC_VER_MISMATCH -D_ALLOW_ITERATOR_DEBUG_LEVEL_MISMATCH -wd4996 ... tags=[haxe,static]
+ - src/editors/StageEditorState.cpp 
+ - src/editors/ChartingState.cpp 
+ - src/lime/utils/AssetCache.cpp  [haxe,release]
+ - src/__boot__.cpp 
+ - src/LoadingState.cpp 
+ - src/PlayState.cpp 
+ - src/editors/StageEditorMetaSprite.cpp 
+ - src/Song.cpp 
+ - src/StageData.cpp 
+Link: ApplicationMain-debug.exe
+   Creating library ApplicationMain-debug.lib and object ApplicationMain-debug.exp
